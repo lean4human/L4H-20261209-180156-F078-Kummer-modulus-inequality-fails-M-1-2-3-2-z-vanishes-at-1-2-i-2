@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M(a,b,z)=\\sum_{n\\ge0}(a)_nz^n/((b)_n\\,n!)$ with $(x)_n=x(x+1)\\cdots(x+n-1)$ and $b\\notin\\{0,-1,-2,\\dots\\}$. For $a=1/2$, $d=2$ (so $b=a-d=-3/2$, admissible) and $z_0=1/2+i\\sqrt2/2$, the inequality $|M(a,a-d,z_0)|\\ge M(a,a-d,\\operatorname{Re}z_0)$ fails: the left side is $0$ and the right side is $\\tfrac23e^{1/2}$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- Kummer's confluent hypergeometric function, source Section 1:\n`M(a,b,z) = ∑_{n ≥ 0} (a)_n z^n / ((b)_n n!)` with rising factorials\n`(x)_n = x (x+1) ⋯ (x+n-1)` (Mathlib's `ascPochhammer`), for\n`b ∉ {0,-1,-2,…}`. -/\nnoncomputable def kummerM (a b : ℂ) (z : ℂ) : ℂ :=\n  ∑' n : ℕ, (ascPochhammer ℂ n).eval a * z ^ n /\n    ((ascPochhammer ℂ n).eval b * (n.factorial : ℂ))\n\n/-- Proposition (prop:kummer): the inequality (2.4)\n`|M(a,a-d,z)| ≥ M(a,a-d,Re z)` fails for `a = 1/2`, `d = 2`\n(so `b = a - d = -3/2`, not a nonpositive integer) at `z_0 = 1/2 + i √2/2`. -/\ndef wishpool_target_prop : Prop :=\n  let a : ℝ := 1 / 2\n  let d : ℝ := 2\n  let z₀ : ℂ := 1 / 2 + Complex.I * ((Real.sqrt 2 : ℝ) : ℂ) / 2\n  (∀ m : ℕ, (a - d : ℝ) ≠ -(m : ℝ)) ∧\n    ¬ (‖kummerM (a : ℂ) ((a - d : ℝ) : ℂ) z₀‖ ≥\n        (kummerM (a : ℂ) ((a - d : ℝ) : ℂ) ((z₀.re : ℝ) : ℂ)).re)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4b93b7525c013b92e5079e0dbcb7b6fe923b1d38",
+  "reading": {
+    "en": {
+      "contribution": "The ratio $(1/2)_n/(-3/2)_n$ equals $1-\\tfrac43n+\\tfrac43n(n-1)$, a polynomial in $n$. Summing the series therefore gives $M(1/2,-3/2,z)=e^z(1-\\tfrac43z+\\tfrac43z^2)$. The quadratic factor has the nonreal root $z_0=1/2+i\\sqrt2/2$, so $M$ vanishes there while the right-hand side is positive.",
+      "credit": "Haobo Ma and Wenlin Zhang answer the question in Remark 6 of Garrappa, Gerhold, Popolizio and Simon (arXiv:2410.11852v4) in the negative. The paper also credits an earlier local counterexample ($a=1$, $d=5/2$) to the Pudim AI Project manuscript (14 June 2026).",
+      "motivation": "Remark 6 of Garrappa et al. asked whether $|M(a,a-d,z)|\\ge M(a,a-d,\\operatorname{Re}z)$ holds for all $a,d>0$, as a Kummer-function analogue of the Mittag-Leffler bound.",
+      "statement": "Let $M(a,b,z)=\\sum_{n\\ge0}(a)_nz^n/((b)_n\\,n!)$ with $(x)_n=x(x+1)\\cdots(x+n-1)$ and $b\\notin\\{0,-1,-2,\\dots\\}$. For $a=1/2$, $d=2$ (so $b=a-d=-3/2$, admissible) and $z_0=1/2+i\\sqrt2/2$, the inequality $|M(a,a-d,z_0)|\\ge M(a,a-d,\\operatorname{Re}z_0)$ fails: the left side is $0$ and the right side is $\\tfrac23e^{1/2}$.",
+      "title": "Kummer modulus inequality fails: M(1/2,−3/2,z) vanishes at 1/2+i√2/2"
+    },
+    "zh": {
+      "contribution": "比值 $(1/2)_n/(-3/2)_n$ 等于 $1-\\tfrac43n+\\tfrac43n(n-1)$,是 $n$ 的多项式。对级数求和得 $M(1/2,-3/2,z)=e^z(1-\\tfrac43z+\\tfrac43z^2)$。该二次因子有非实根 $z_0=1/2+i\\sqrt2/2$,故 $M$ 在此处为零,而右边为正。",
+      "credit": "Haobo Ma 与 Wenlin Zhang 否定地回答了 Garrappa、Gerhold、Popolizio 与 Simon(arXiv:2410.11852v4)注记 6 中的问题。论文还提到 Pudim AI Project 手稿(2026 年 6 月 14 日)给出了更早的局部反例($a=1$,$d=5/2$)。",
+      "motivation": "Garrappa 等人的注记 6 询问,作为 Mittag-Leffler 下界的 Kummer 函数类比,$|M(a,a-d,z)|\\ge M(a,a-d,\\operatorname{Re}z)$ 是否对所有 $a,d>0$ 成立。",
+      "statement": "设 $M(a,b,z)=\\sum_{n\\ge0}(a)_nz^n/((b)_n\\,n!)$,其中 $(x)_n=x(x+1)\\cdots(x+n-1)$,$b\\notin\\{0,-1,-2,\\dots\\}$。取 $a=1/2$,$d=2$($b=a-d=-3/2$,容许)及 $z_0=1/2+i\\sqrt2/2$,则不等式 $|M(a,a-d,z_0)|\\ge M(a,a-d,\\operatorname{Re}z_0)$ 不成立:左边为 $0$,右边为 $\\tfrac23e^{1/2}$。",
+      "title": "Kummer 函数的模不等式失效:M(1/2,−3/2,z) 在 1/2+i√2/2 处为零"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180156-F078-Kummer-modulus-inequality-fails-M-1-2-3-2-z-vanishes-at-1-2-i-2",
+  "review_scope": {
+    "boundary_cases": "Strict failure (the inequality $\\ge$ is false).",
+    "correspondence": {
+      "conclusion": "$|M(1/2,-3/2,z_0)|<M(1/2,-3/2,1/2)$; in fact the left side is $0$ and the right side is $\\tfrac23e^{1/2}$. Equivalently, the answer to the question of GGPS Remark 6 is negative.",
+      "correspondence": "`kummerM a b z = ∑' n, (ascPochhammer ℂ n).eval a * z^n / ((ascPochhammer ℂ n).eval b * n!)` is the source's M(a,b,z) = Σ (a)_n z^n/((b)_n n!) with rising factorials; since b = -3/2 no denominator vanishes, so Lean's x/0 = 0 convention never fires and the series converges absolutely. The proposition records admissibility of b=a-d (not a nonpositive integer, a and d being the positive values 1/2 and 2) and the negation of ‖M(a,a-d,z₀)‖ ≥ (M(a,a-d,Re z₀)).re at z₀ = 1/2 + i√2/2, which is exactly 'the universal inequality (4) fails for a=1/2, d=2, and z₀'. Main-result role is appropriate since it answers the GGPS Remark 6 question.",
+      "definitions": "Kummer function $M(a,b,z)=\\sum_{n\\ge0}(a)_nz^n/((b)_nn!)$ with rising factorial $(x)_n=x(x+1)\\cdots(x+n-1)$, defined for $b\\notin\\{0,-1,-2,\\dots\\}$.",
+      "hypotheses": "$a,d>0$ and $a-d$ not a nonpositive integer (both hold: $a=1/2$, $d=2$, $a-d=-3/2$).",
+      "reviewer": "site-review-fZT0Z2VN2YEkXgHgbmqp42KnRwdqpZl4RoWiAOM7iHA",
+      "scope": "Original curated target direct-4520cebc1d632f6bbc48b141 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $M(a,b,z)=\\sum_{n\\ge0}(a)_nz^n/((b)_n\\,n!)$ with $(x)_n=x(x+1)\\cdots(x+n-1)$ and $b\\notin\\{0,-1,-2,\\dots\\}$. For $a=1/2$, $d=2$ (so $b=a-d=-3/2$, admissible) and $z_0=1/2+i\\sqrt2/2$, the inequality $|M(a,a-d,z_0)|\\ge M(a,a-d,\\operatorname{Re}z_0)$ fails: the left side is $0$ and the right side is $\\tfrac23e^{1/2}$."
+    },
+    "dependencies": "Pochhammer cancellation $(1/2)_n/(-3/2)_n=1-\\tfrac43n+\\tfrac43n(n-1)$, giving $M(1/2,-3/2,z)=e^z(1-\\tfrac43z+\\tfrac43z^2)$.",
+    "domains": "$a=1/2$, $d=2$, $b=a-d=-3/2$, $z_0=1/2+i\\sqrt2/2\\in\\mathbb C$.",
+    "nonvacuity": "The admissibility condition $b=-3/2\\notin\\{0,-1,-2,\\dots\\}$ is included in the Lean statement as a conjunct and holds; the source checks it explicitly.",
+    "preparer": "site-publication-4b93b7525c013b92e5079e0dbcb7b6fe923b1d38",
+    "reviewer": "site-review-fZT0Z2VN2YEkXgHgbmqp42KnRwdqpZl4RoWiAOM7iHA",
+    "source_sha256": "c20630e9dfa57bddfb49a25091f9909fc2a34413af8dc70173b0b7cd1ff52792",
+    "target_digest": "f743e683e3e5216dbb83f6c4c8ac41308b9211312c8ca01e1866e1fc2ce8f846"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 10174..10276 sha256 d62cf1b1883f235df9dec875c56bd73d0a89cb1373f06cbd8a24913e2ab26ebd; quote_2: bytes 2740..2793 sha256 069384de35f8777570521c5a854bd91b4dfcf57d4cb5b2a9f970cf4e7c0b8330; quote_3: bytes 2809..2929 sha256 91d7f058e7aa41c7bf364d56850c616f8206d77f2efa330a452bd592d88c7376",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23920556\", \"current_version\": 1, \"doi\": \"10.5281/zenodo.23920557\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 94345, \"sha256\": \"04db4d84ada6184ca8b0deaaa870a6f111aff5ece8d8f670ff8f4d86ec4c4d83\", \"url\": \"/api/v1/collected-papers/ggps2025/files/source?version=1\"}, \"work\": \"ggps2025\"}",
+    "revision": "4b93b7525c013b92e5079e0dbcb7b6fe923b1d38",
+    "sha256": "c20630e9dfa57bddfb49a25091f9909fc2a34413af8dc70173b0b7cd1ff52792"
+  },
+  "source_digest": "c20630e9dfa57bddfb49a25091f9909fc2a34413af8dc70173b0b7cd1ff52792",
+  "sources": {
+    "README.md": {
+      "sha256": "c20630e9dfa57bddfb49a25091f9909fc2a34413af8dc70173b0b7cd1ff52792"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Kummer's confluent hypergeometric function, source Section 1:\n`M(a,b,z) = ∑_{n ≥ 0} (a)_n z^n / ((b)_n n!)` with rising factorials\n`(x)_n = x (x+1) ⋯ (x+n-1)` (Mathlib's `ascPochhammer`), for\n`b ∉ {0,-1,-2,…}`. -/\nnoncomputable def kummerM (a b : ℂ) (z : ℂ) : ℂ :=\n  ∑' n : ℕ, (ascPochhammer ℂ n).eval a * z ^ n /\n    ((ascPochhammer ℂ n).eval b * (n.factorial : ℂ))\n\n/-- Proposition (prop:kummer): the inequality (2.4)\n`|M(a,a-d,z)| ≥ M(a,a-d,Re z)` fails for `a = 1/2`, `d = 2`\n(so `b = a - d = -3/2`, not a nonpositive integer) at `z_0 = 1/2 + i √2/2`. -/\ndef wishpool_target_prop : Prop :=\n  let a : ℝ := 1 / 2\n  let d : ℝ := 2\n  let z₀ : ℂ := 1 / 2 + Complex.I * ((Real.sqrt 2 : ℝ) : ℂ) / 2\n  (∀ m : ℕ, (a - d : ℝ) ≠ -(m : ℝ)) ∧\n    ¬ (‖kummerM (a : ℂ) ((a - d : ℝ) : ℂ) z₀‖ ≥\n        (kummerM (a : ℂ) ((a - d : ℝ) : ℂ) ((z₀.re : ℝ) : ℂ)).re)\n",
+    "state": "preparing",
+    "target_digest": "f743e683e3e5216dbb83f6c4c8ac41308b9211312c8ca01e1866e1fc2ce8f846"
+  },
+  "target_id": "proposition"
+}
