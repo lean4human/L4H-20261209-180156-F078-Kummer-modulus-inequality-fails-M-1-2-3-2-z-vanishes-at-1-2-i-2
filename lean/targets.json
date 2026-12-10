@@ -24,6 +24,30 @@
           "value": "Garrappa 等人的注记 6 询问,作为 Mittag-Leffler 下界的 Kummer 函数类比,$|M(a,a-d,z)|\\ge M(a,a-d,\\operatorname{Re}z)$ 是否对所有 $a,d>0$ 成立。\n\n比值 $(1/2)_n/(-3/2)_n$ 等于 $1-\\tfrac43n+\\tfrac43n(n-1)$,是 $n$ 的多项式。对级数求和得 $M(1/2,-3/2,z)=e^z(1-\\tfrac43z+\\tfrac43z^2)$。该二次因子有非实根 $z_0=1/2+i\\sqrt2/2$,故 $M$ 在此处为零,而右边为正。"
         }
       },
+      "review": {
+        "boundary_cases": "Strict failure (the inequality $\\ge$ is false).",
+        "correspondence": {
+          "conclusion": "$|M(1/2,-3/2,z_0)|<M(1/2,-3/2,1/2)$; in fact the left side is $0$ and the right side is $\\tfrac23e^{1/2}$. Equivalently, the answer to the question of GGPS Remark 6 is negative.",
+          "correspondence": "`kummerM a b z = ∑' n, (ascPochhammer ℂ n).eval a * z^n / ((ascPochhammer ℂ n).eval b * n!)` is the source's M(a,b,z) = Σ (a)_n z^n/((b)_n n!) with rising factorials; since b = -3/2 no denominator vanishes, so Lean's x/0 = 0 convention never fires and the series converges absolutely. The proposition records admissibility of b=a-d (not a nonpositive integer, a and d being the positive values 1/2 and 2) and the negation of ‖M(a,a-d,z₀)‖ ≥ (M(a,a-d,Re z₀)).re at z₀ = 1/2 + i√2/2, which is exactly 'the universal inequality (4) fails for a=1/2, d=2, and z₀'. Main-result role is appropriate since it answers the GGPS Remark 6 question.",
+          "definitions": "Kummer function $M(a,b,z)=\\sum_{n\\ge0}(a)_nz^n/((b)_nn!)$ with rising factorial $(x)_n=x(x+1)\\cdots(x+n-1)$, defined for $b\\notin\\{0,-1,-2,\\dots\\}$.",
+          "hypotheses": "$a,d>0$ and $a-d$ not a nonpositive integer (both hold: $a=1/2$, $d=2$, $a-d=-3/2$).",
+          "reviewer": "site-review-fZT0Z2VN2YEkXgHgbmqp42KnRwdqpZl4RoWiAOM7iHA",
+          "scope": "Original curated target direct-4520cebc1d632f6bbc48b141 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $M(a,b,z)=\\sum_{n\\ge0}(a)_nz^n/((b)_n\\,n!)$ with $(x)_n=x(x+1)\\cdots(x+n-1)$ and $b\\notin\\{0,-1,-2,\\dots\\}$. For $a=1/2$, $d=2$ (so $b=a-d=-3/2$, admissible) and $z_0=1/2+i\\sqrt2/2$, the inequality $|M(a,a-d,z_0)|\\ge M(a,a-d,\\operatorname{Re}z_0)$ fails: the left side is $0$ and the right side is $\\tfrac23e^{1/2}$."
+        },
+        "dependencies": "Pochhammer cancellation $(1/2)_n/(-3/2)_n=1-\\tfrac43n+\\tfrac43n(n-1)$, giving $M(1/2,-3/2,z)=e^z(1-\\tfrac43z+\\tfrac43z^2)$.",
+        "domains": "$a=1/2$, $d=2$, $b=a-d=-3/2$, $z_0=1/2+i\\sqrt2/2\\in\\mathbb C$.",
+        "evidence": {
+          "audit_sha256": "70154e3b48b1a3cca28bf47c34fe07fb70ed98ede84ea22b75ca354da26ae1ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "acfa6bf89bf61323479f9220a6427536e46f9a3299e4a1b5d356f7d0024bb7fe"
+        },
+        "nonvacuity": "The admissibility condition $b=-3/2\\notin\\{0,-1,-2,\\dots\\}$ is included in the Lean statement as a conjunct and holds; the source checks it explicitly.",
+        "preparer": "site-publication-4b93b7525c013b92e5079e0dbcb7b6fe923b1d38",
+        "reviewer": "site-review-fZT0Z2VN2YEkXgHgbmqp42KnRwdqpZl4RoWiAOM7iHA",
+        "source_sha256": "c20630e9dfa57bddfb49a25091f9909fc2a34413af8dc70173b0b7cd1ff52792",
+        "target_digest": "f743e683e3e5216dbb83f6c4c8ac41308b9211312c8ca01e1866e1fc2ce8f846"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "4b93b7525c013b92e5079e0dbcb7b6fe923b1d38",
         "sha256": "c20630e9dfa57bddfb49a25091f9909fc2a34413af8dc70173b0b7cd1ff52792"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f743e683e3e5216dbb83f6c4c8ac41308b9211312c8ca01e1866e1fc2ce8f846"
     }
   }
